@@ -1,0 +1,428 @@
+/* ===================== LANGUAGE SWITCHING ===================== */
+body.lang-en .lang-ml {
+  display: none !important;
+}
+
+body.lang-ml .lang-en {
+  display: none !important;
+}
+
+body.lang-ml {
+  font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
+  line-height: 1.75;
+}
+
+/* Smooth micro-fade during language switch */
+body {
+  transition: opacity 0.22s ease;
+}
+
+body.lang-switching {
+  opacity: 0.45;
+}
+
+/* ===================== SCROLL PROGRESS BAR ===================== */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #D4AF37 0%, #E5B94C 50%, #43A047 100%);
+  z-index: 100;
+  pointer-events: none;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 10px rgba(229, 185, 76, 0.55);
+}
+
+/* ===================== HEADER & NAV EFFECTS ===================== */
+.site-header {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.site-header.header-scrolled {
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 12px 30px -12px rgba(11, 45, 113, 0.16);
+  border-color: rgba(11, 45, 113, 0.14);
+}
+
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #D4AF37, #E5B94C);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  width: 100%;
+}
+
+.nav-link.is-active {
+  color: #D4AF37;
+}
+
+/* ===================== HERO BACKGROUND & AMBIENT EFFECTS ===================== */
+.hero-pattern {
+  background-color: #0B2D71;
+  background-image: linear-gradient(135deg, #071E4D 0%, #0B2D71 50%, #103A8C 100%);
+}
+
+.hero-bg-wrap {
+  position: absolute;
+  inset: -6% 0;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.32;
+  filter: saturate(1.1) contrast(1.05);
+  animation: kenBurns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(229, 185, 76, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 88% 80%, rgba(46, 125, 50, 0.26) 0%, transparent 46%),
+    linear-gradient(180deg, rgba(7, 30, 77, 0.72) 0%, rgba(11, 45, 113, 0.76) 55%, rgba(7, 30, 77, 0.9) 100%);
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.5%, -1.5%, 0);
+  }
+}
+
+/* Floating ambient orbs */
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(42px);
+  opacity: 0.38;
+  will-change: transform;
+}
+
+.hero-orb-gold {
+  width: 260px;
+  height: 260px;
+  top: 12%;
+  left: -40px;
+  background: rgba(229, 185, 76, 0.32);
+  animation: floatOrb 12s ease-in-out infinite alternate;
+}
+
+.hero-orb-green {
+  width: 300px;
+  height: 300px;
+  bottom: 10%;
+  right: -60px;
+  background: rgba(67, 160, 71, 0.3);
+  animation: floatOrb 15s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, -24px, 0) scale(1.12);
+  }
+}
+
+/* Hero initial staggered entrance */
+.hero-enter {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-enter-1 { animation-delay: 0.08s; }
+.hero-enter-2 { animation-delay: 0.2s; }
+.hero-enter-3 { animation-delay: 0.34s; }
+.hero-enter-4 { animation-delay: 0.48s; }
+
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Shimmer sweep on primary button */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::before {
+  left: 150%;
+}
+
+/* ===================== SCROLL REVEAL ANIMATIONS ===================== */
+html.js-enabled .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+html.js-enabled .reveal.reveal-left {
+  transform: translateX(-32px);
+}
+
+html.js-enabled .reveal.reveal-right {
+  transform: translateX(32px);
+}
+
+html.js-enabled .reveal.reveal-scale {
+  transform: scale(0.94);
+}
+
+html.js-enabled .reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.delay-1 { transition-delay: 0.08s; }
+.delay-2 { transition-delay: 0.16s; }
+.delay-3 { transition-delay: 0.24s; }
+.delay-4 { transition-delay: 0.32s; }
+
+/* ===================== CARD LIFT, ICON & SPOTLIGHT EFFECTS ===================== */
+.card-lift {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease,
+    border-color 0.32s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 42px -14px rgba(11, 45, 113, 0.2);
+}
+
+.card-lift .card-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.card-lift:hover .card-icon {
+  transform: scale(1.1) rotate(-4deg);
+  box-shadow: 0 8px 18px -6px rgba(11, 45, 113, 0.18);
+}
+
+/* Mouse-tracking subtle spotlight on welfare cards */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(229, 185, 76, 0.16),
+    transparent 65%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* ===================== ORGANIC VISION IMAGE ===================== */
+.organic-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.organic-img-wrap img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.organic-img-wrap:hover img {
+  transform: scale(1.06);
+}
+
+.float-slow {
+  animation: gentleBob 4.5s ease-in-out infinite;
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ===================== GALLERY CARDS ===================== */
+.gallery-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gallery-card img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.04);
+}
+
+.gallery-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 30, 77, 0) 30%,
+    rgba(7, 30, 77, 0.65) 70%,
+    rgba(7, 30, 77, 0.92) 100%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.gallery-caption {
+  transform: translateY(6px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-card:hover .gallery-caption {
+  transform: translateY(0);
+}
+
+.gallery-zoom-icon {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-card:hover .gallery-zoom-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ===================== LIGHTBOX MODAL ===================== */
+#lightbox {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+#lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#lightbox-img {
+  transform: scale(0.92);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#lightbox.is-open #lightbox-img {
+  transform: scale(1);
+}
+
+/* ===================== QUOTE MARK FLOAT ===================== */
+.quote-mark {
+  animation: gentleBob 5s ease-in-out infinite;
+}
+
+/* ===================== BACK TO TOP BUTTON ===================== */
+#back-to-top {
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+#back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* ===================== MOBILE DRAWER TRANSITION ===================== */
+#mobile-menu {
+  transition: max-height 0.32s ease-in-out, opacity 0.32s ease-in-out;
+}
+
+/* ===================== REDUCED MOTION ACCESSIBILITY ===================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-img,
+  .hero-orb,
+  .float-slow,
+  .quote-mark,
+  .hero-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html.js-enabled .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card-lift,
+  .gallery-card img,
+  .organic-img-wrap img,
+  #scroll-progress,
+  #back-to-top,
+  #lightbox {
+    transition: none !important;
+  }
+}
